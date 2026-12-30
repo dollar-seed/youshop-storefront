@@ -514,21 +514,26 @@
 .catbar .all{background:var(--brown);color:#fff;padding:12px 28px}
 .wrap{max-width:1280px;margin:0 auto;padding:16px 24px 0}
 .hero{display:grid;grid-template-columns:2.3fr 1fr;gap:16px}
-.hero .slider{aspect-ratio:auto;height:360px;border-radius:8px}
-.deal{background:var(--orange);border-radius:8px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:360px;cursor:pointer}
-.deal img{width:100%;height:200px;object-fit:contain;background:#fff;border-radius:6px}
+.hero .slider{aspect-ratio:1350/570;align-self:start;min-width:0;border-radius:8px}
+.deal{background:var(--orange);border-radius:8px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:0;min-height:100%;overflow:hidden;gap:4px;cursor:pointer}
+.deal img{width:100%;flex:1;min-height:0;object-fit:contain;background:#fff;border-radius:6px}
 .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.panel{border:1px solid var(--border);border-radius:8px;padding:14px}
-.panel h3{font-size:14px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
-.panel div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.panels .panel{border:1px solid var(--border);border-radius:8px;padding:14px}
+.panels .panel h3{font-size:14px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px}
+.panels .panel div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mini{background:none;border:0;cursor:pointer;font:12px Poppins,sans-serif;color:var(--ink);min-width:0;text-align:center}
 .mini img{width:100%;aspect-ratio:1;object-fit:contain}
 .mini b{display:block}.mini span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted)}
 .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-width:1280px;margin:0 auto;gap:12px}
 .card{border:1px solid var(--border);border-radius:8px;box-shadow:none}
 .card-img{background:#fff}.card-features-list{display:none}
+.card-img{height:auto;aspect-ratio:1}
+#dropZoneProduct,#dropZoneProduct .drop-zone-preview{aspect-ratio:1;height:auto;max-width:260px;margin:0 auto}
+.admin-wrap{background:#F4F5F7}.admin-wrap .panel,.admin-wrap .stat-card{background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:none}
+.dim{display:block;font-size:12px;color:var(--muted);margin:2px 0 8px}
 .admin-wrap table{background:#fff}.admin-wrap button,.admin-wrap input{border-radius:6px}
-@media(max-width:860px){.hero,.panels{grid-template-columns:1fr}.hero .slider{height:auto;aspect-ratio:1350/570}.topbar{display:none}.wrap{padding:12px 14px 0}}
+@media(max-width:860px){.hero,.panels{grid-template-columns:1fr}.deal{height:auto;min-height:0}.deal img{flex:none;height:200px}.topbar{display:none}.wrap{padding:12px 14px 0}}
+@media(max-width:640px){.hero .slider{aspect-ratio:9/10}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -768,6 +773,11 @@
 
     <div class="admin-page" id="page-carousel">
       <div class="page-header"><div><h1>Carousel & Video</h1><p>Manage homepage promo slides (unlimited) and the promo video</p></div><button class="btn" onclick="openSlideForm()">+ Add Slide</button></div>
+      <div class="panel"><h3>Homepage layout</h3>
+<p><b>Slider</b>: your slides below (1350 × 570 px, phones 900 × 1000 px).<br>
+<b>Category bar</b>: from Categories.<br>
+<b>Deal of the day</b>: the in-stock product with the biggest discount (set an original price).<br>
+<b>New arrivals, Top rated, Best prices</b>: filled automatically from Products (800 × 800 px).</p></div>
       <div class="panel"><h3>Carousel Slides (<span id="slideCount">0</span>)</h3><div id="slidesList"></div></div>
       <div class="panel">
         <h3>Promo Videos (<span id="videoCount">0</span>)</h3>
@@ -826,7 +836,7 @@
     </div>
     <div class="field"><label>Original Price (optional, for discount display)</label><input type="number" id="pfOriginalPrice" /></div>
     <div class="field">
-      <label>Image</label>
+      <label>Image</label><span class="dim">800 × 800 px (square)</span>
       <div class="drop-zone" id="dropZoneProduct" onclick="document.getElementById('pfImageFile').click()">
         <input type="file" id="pfImageFile" accept="image/*" style="display:none;" onchange="handleGenericImageFile(this.files[0], 'product')" />
         <img id="pfImagePreview" class="drop-zone-preview" style="display:none;" />
@@ -856,7 +866,7 @@
   <div class="form-box">
     <h3 id="slideFormTitle">Add Slide</h3>
     <div class="field">
-      <label>Image (Desktop)</label>
+      <label>Image (Desktop)</label><span class="dim">1350 × 570 px (wide)</span>
       <div class="drop-zone" id="dropZoneDesktop" onclick="document.getElementById('sfImageFile').click()">
         <input type="file" id="sfImageFile" accept="image/*" style="display:none;" onchange="handleSlideImageFile(this.files[0], 'desktop')" />
         <img id="sfImagePreview" class="drop-zone-preview" style="display:none;" />
@@ -869,7 +879,7 @@
       <input type="text" id="sfImageUrlInput" placeholder="...or paste an image URL instead" style="margin-top:8px;" oninput="handleImageUrlPaste('desktop')" />
     </div>
     <div class="field">
-      <label>Image (Mobile — optional, cropped tighter for phones)</label>
+      <label>Image (Mobile, optional)</label><span class="dim">900 × 1000 px (tall)</span>
       <div class="drop-zone" id="dropZoneMobile" onclick="document.getElementById('sfImageMobileFile').click()">
         <input type="file" id="sfImageMobileFile" accept="image/*" style="display:none;" onchange="handleSlideImageFile(this.files[0], 'mobile')" />
         <img id="sfImageMobilePreview" class="drop-zone-preview" style="display:none;" />
