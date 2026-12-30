@@ -2557,5 +2557,13 @@
   draw();
 })();
 </script>
+<script id="sizeTips">
+document.getElementById('adminRoot').parentNode.addEventListener('mouseover',e=>{
+  const rules=[['#dropZoneProduct,#page-products img','Product photo: 800 × 800 px (square)'],
+    ['#dropZoneDesktop,#slidesList img','Desktop slide: 1350 × 570 px (wide)'],
+    ['#dropZoneMobile','Phone slide: 900 × 1000 px (tall)']];
+  for(const [sel,tip] of rules){const el=e.target.closest(sel); if(el){el.title=tip;return;}}
+});
+</script>
 </body>
 </html>
